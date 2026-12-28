@@ -1,1 +1,353 @@
-<h1>Hello CI/CD v1</h1>
+Skip to main content
+熊猫头表情包生成器
+4,831 tokens
+
+在一个.html后缀的文件，我要给我生成一个“我是佳嘉分析”的熊猫头表情，
+11:07 PM
+Model 23:07
+
+Thought
+你可以将下面这段完整的代码复制并保存为一个以 .html 结尾的文件（例如 jiajia.html），然后用浏览器直接打开，即可看到生成的**“我是佳嘉分析”熊猫头表情包**。
+我还为你加上了切换表情样式（推眼镜分析、经典滑稽、自信微笑）以及一键下载为 PNG 图片的功能，方便你直接保存发到微信/QQ里使用。
+Html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我是佳嘉分析 - 熊猫头表情包生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      font-family: "Microsoft YaHei", "PingFang SC", "SimHei", sans-serif;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .meme-box {
+      border: 2px dashed #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    .controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #e5e7eb;
+    }
+
+    button.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 12px;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+
+    .download-btn:hover {
+      background: #059669;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #111827;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="meme-box">
+      <!-- 熊猫头表情包 SVG -->
+      <svg id="memeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 430" width="400" height="430">
+        <!-- 纯白背景 -->
+        <rect width="400" height="430" fill="#ffffff" />
+
+        <!-- 熊猫耳朵 -->
+        <g fill="#111111">
+          <ellipse cx="105" cy="95" rx="38" ry="34" transform="rotate(-28 105 95)" />
+          <ellipse cx="295" cy="95" rx="38" ry="34" transform="rotate(28 295 95)" />
+        </g>
+
+        <!-- 熊猫头部轮廓（经典略方圆脸型） -->
+        <path d="M 200,76
+                 C 278,76 318,125 316,198
+                 C 314,262 276,308 200,308
+                 C 124,308 86,262 84,198
+                 C 82,125 122,76 200,76 Z"
+              fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+
+        <!-- 经典熊猫脸颊阴影线条（增强表情包灵魂） -->
+        <g stroke="#d1d5db" stroke-width="2.5" stroke-linecap="round" fill="none">
+          <path d="M 102,215 Q 112,248 135,270" />
+          <path d="M 298,215 Q 288,248 265,270" />
+          <path d="M 186,285 Q 200,290 214,285" />
+        </g>
+
+        <!-- 熊猫标志性黑眼圈（淡灰/黑色素描感衬底） -->
+        <g fill="#1a1a1a" opacity="0.92">
+          <ellipse cx="152" cy="176" rx="34" ry="26" transform="rotate(-14 152 176)" />
+          <ellipse cx="248" cy="176" rx="34" ry="26" transform="rotate(14 248 176)" />
+        </g>
+
+        <!-- 表情1：认真分析（反光眼镜 + 挑眉自信笑） -->
+        <g id="face-analyst">
+          <!-- 眼白与锐利眼神 -->
+          <ellipse cx="153" cy="177" rx="20" ry="12" fill="#ffffff" />
+          <ellipse cx="247" cy="177" rx="20" ry="12" fill="#ffffff" />
+          <circle cx="158" cy="177" r="6" fill="#111111" />
+          <circle cx="252" cy="177" r="6" fill="#111111" />
+          <circle cx="160" cy="175" r="2" fill="#ffffff" />
+          <circle cx="254" cy="175" r="2" fill="#ffffff" />
+
+          <!-- 挑眉 -->
+          <path d="M 124,142 Q 152,132 178,144" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+          <path d="M 222,146 Q 248,136 276,138" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+
+          <!-- 分析师眼镜 -->
+          <g stroke="#111111" stroke-width="4" fill="rgba(255,255,255,0.18)">
+            <rect x="114" y="156" width="74" height="42" rx="8" />
+            <rect x="212" y="156" width="74" height="42" rx="8" />
+            <path d="M 188,174 Q 200,168 212,174" fill="none" />
+            <line x1="92" y1="168" x2="114" y2="172" />
+            <line x1="286" y1="172" x2="308" y2="168" />
+          </g>
+          <!-- 镜片反光高光 -->
+          <g stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+            <line x1="126" y1="165" x2="142" y2="190" />
+            <line x1="138" y1="165" x2="148" y2="181" />
+            <line x1="224" y1="165" x2="240" y2="190" />
+          </g>
+
+          <!-- 鼻子 -->
+          <path d="M 193,210 Q 200,218 207,210" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" />
+          <!-- 自信嘴角 -->
+          <path d="M 166,242 Q 202,262 238,236" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+          <path d="M 234,232 Q 242,236 240,244" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- 表情2：经典滑稽脸 -->
+        <g id="face-huaji" style="display: none;">
+          <!-- 半月形眼白 -->
+          <path d="M 126,180 Q 152,160 178,180 Q 152,190 126,180 Z" fill="#ffffff" />
+          <path d="M 222,180 Q 248,160 274,180 Q 248,190 222,180 Z" fill="#ffffff" />
+          <!-- 斜视黑眼珠 -->
+          <circle cx="166" cy="177" r="7" fill="#111111" />
+          <circle cx="262" cy="177" r="7" fill="#111111" />
+          <!-- 滑稽眉毛 -->
+          <path d="M 122,140 Q 152,126 178,144" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+          <path d="M 222,144 Q 248,126 278,140" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+          <!-- 腮红 -->
+          <ellipse cx="122" cy="212" rx="14" ry="7" fill="#fca5a5" opacity="0.85" />
+          <ellipse cx="278" cy="212" rx="14" ry="7" fill="#fca5a5" opacity="0.85" />
+          <!-- 鼻子 -->
+          <path d="M 194,208 Q 200,214 206,208" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+          <!-- 滑稽大笑嘴 -->
+          <path d="M 148,234 Q 200,282 252,234 Q 200,248 148,234 Z" fill="#ffffff" stroke="#111111" stroke-width="4.5" stroke-linejoin="round" />
+        </g>
+
+        <!-- 表情3：魔性得意笑 -->
+        <g id="face-smile" style="display: none;">
+          <!-- 眼睛 -->
+          <ellipse cx="152" cy="176" rx="22" ry="14" fill="#ffffff" />
+          <ellipse cx="248" cy="176" rx="22" ry="14" fill="#ffffff" />
+          <circle cx="152" cy="178" r="7" fill="#111111" />
+          <circle cx="248" cy="178" r="7" fill="#111111" />
+          <!-- 得意粗眉 -->
+          <path d="M 124,142 Q 154,132 178,146" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+          <path d="M 222,146 Q 246,132 276,142" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+          <!-- 鼻梁线条 -->
+          <path d="M 196,192 L 191,212 Q 200,218 209,212" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+          <!-- 露齿大笑（金馆长感） -->
+          <path d="M 144,234 Q 200,226 256,234 Q 246,276 200,276 Q 154,276 144,234 Z" fill="#111111" />
+          <path d="M 152,238 Q 200,232 248,238 L 242,250 Q 200,246 158,250 Z" fill="#ffffff" />
+          <path d="M 172,268 Q 200,256 228,268 Q 200,275 172,268 Z" fill="#ef4444" />
+        </g>
+
+        <!-- 底部表情包文字 -->
+        <text id="memeText"
+              x="200"
+              y="376"
+              text-anchor="middle"
+              font-size="40"
+              font-weight="900"
+              fill="#111111"
+              font-family="'Microsoft YaHei', 'PingFang SC', 'SimHei', sans-serif">
+          我是佳嘉分析
+        </text>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <div class="input-row">
+        <input id="textInput" type="text" value="我是佳嘉分析" placeholder="输入表情包文字..." maxlength="14" />
+      </div>
+
+      <div class="btn-group">
+        <button class="active" onclick="switchFace('analyst', this)">推眼镜分析</button>
+        <button onclick="switchFace('huaji', this)">经典滑稽</button>
+        <button onclick="switchFace('smile', this)">魔性大笑</button>
+      </div>
+
+      <button class="download-btn" onclick="downloadPNG()">保存为 PNG 表情包</button>
+    </div>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const memeText = document.getElementById('memeText');
+
+    // 实时同步文字
+    textInput.addEventListener('input', (e) => {
+      const val = e.target.value || '我是佳嘉分析';
+      memeText.textContent = val;
+      // 如果字数较多，自动稍微缩小字体防止超出画布
+      if (val.length > 8) {
+        memeText.setAttribute('font-size', Math.max(24, 40 - (val.length - 8) * 3));
+      } else {
+        memeText.setAttribute('font-size', '40');
+      }
+    });
+
+    // 切换熊猫头表情
+    function switchFace(type, btn) {
+      document.getElementById('face-analyst').style.display = 'none';
+      document.getElementById('face-huaji').style.display = 'none';
+      document.getElementById('face-smile').style.display = 'none';
+
+      document.getElementById('face-' + type).style.display = 'block';
+
+      document.querySelectorAll('.btn-group button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // 将 SVG 导出为高清 PNG 图片下载
+    function downloadPNG() {
+      const svg = document.getElementById('memeSvg');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        // 2倍高清分辨率导出 (800x860)
+        canvas.width = 800;
+        canvas.height = 860;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        URL.revokeObjectURL(url);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = (textInput.value || '我是佳嘉粉丝') + '.png';
+        link.href = pngUrl;
+        link.click();
+      };
+      img.src = url;
+    }
+  </script>
+
+</body>
+</html>
+使用方法：
+在电脑桌面新建一个文本文档（.txt），将上面全部代码粘贴进去并保存。
+将文件后缀名改为 .html（例如 我是佳嘉分析.html）。
+双击用浏览器打开即可看到表情包，点击底部的绿色按钮 “保存为 PNG 表情包” 就可以直接下载图片使用了。
+11:07 PM
+·
+29.2s
+Google AI 模型可能会出错，请注意核查输出内容。
+Use Arrow Up and Arrow Down to select a turn, Enter to jump to it, and Escape to return to the chat.
+Start typing a prompt to see what our models can do
+
+
+
+
+
+Response ready.
